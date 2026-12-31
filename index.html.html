@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RANTARA — Aplikasi Pendukung Kehidupan Mahasiswa Rantau</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            teal: {
+              50: '#EAF4FA',
+              100: '#D4E9F6',
+              200: '#A9D3EC',
+              400: '#60A8CF',
+              600: '#3592C4',
+              700: '#3592C4',
+              800: '#267AA8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Custom subtle scrollbar inside phone frame */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .screen-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .screen-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .screen-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    /* Smooth screen transition */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-screen {
+      animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(48px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: modalSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Crafted Logo & Splash Motion Graphics */
+    @keyframes arcDraw {
+      0% {
+        stroke-dashoffset: 180;
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+    .animate-arc-draw {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: arcDraw 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    @keyframes compassSway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+    .animate-compass-sway {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: compassSway 4.8s ease-in-out infinite;
+    }
+
+    @keyframes dotPop {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-dot-pop {
+      transform-origin: center;
+      transform-box: fill-box;
+      opacity: 0;
+      animation: dotPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s forwards;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float-bob {
+      animation: floatBob 4.2s ease-in-out infinite;
+    }
+
+    @keyframes driftSwirlA {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+      50% { transform: translate(14px, 18px) rotate(8deg) scale(1.06); }
+    }
+    @keyframes driftSwirlB {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+      50% { transform: translate(-18px, -14px) rotate(-10deg) scale(1.05); }
+    }
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1); opacity: 0.38; }
+      50% { transform: scale(1.18); opacity: 0.58; }
+    }
+    .animate-swirl-a {
+      animation: driftSwirlA 11s ease-in-out infinite;
+    }
+    .animate-swirl-b {
+      animation: driftSwirlB 13s ease-in-out infinite;
+    }
+    .animate-orb-pulse {
+      animation: orbPulse 6.5s ease-in-out infinite;
+    }
+
+    /* Crafted Compass Needle Sway Motion */
+    @keyframes compassSway {
+      0%, 100% { transform: rotate(-10deg); }
+      25% { transform: rotate(12deg); }
+      50% { transform: rotate(-5deg); }
+      75% { transform: rotate(4deg); }
+    }
+    .animate-compass-needle {
+      transform-origin: 32px 32px;
+      animation: compassSway 6.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+
+    /* Subtle Finance Card Shimmer */
+    @keyframes cardShimmer {
+      0% { transform: translateX(-120%) skewX(-22deg); }
+      100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    .finance-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      animation: cardShimmer 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Soft FAB / Primary Pulse */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 12px 26px -6px rgba(53, 146, 196, 0.38); }
+      50% { box-shadow: 0 16px 32px -4px rgba(53, 146, 196, 0.52); }
+    }
+    .btn-primary-depth {
+      background: linear-gradient(135deg, #3DA0D4 0%, #3592C4 50%, #267AA8 100%);
+      box-shadow: 0 12px 24px -6px rgba(53, 146, 196, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .btn-primary-pulse {
+      animation: softPulse 3.2s ease-in-out infinite;
+    }
+
+    /* Anti-Flat Layered Shadows */
+    .card-elevated {
+      background: #FFFFFF;
+      border: 1px solid rgba(226, 232, 240, 0.75);
+      box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(53, 146, 196, 0.06);
+    }
+    .card-hero-blue {
+      background: linear-gradient(135deg, #3DA0D4 0%, #3592C4 48%, #267AA8 100%);
+      box-shadow: 0 16px 34px -8px rgba(38, 122, 168, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .icon-tile-elevated {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FD 100%);
+      border: 1px solid rgba(169, 211, 236, 0.55);
+      box-shadow: 0 8px 18px -6px rgba(53, 146, 196, 0.16), inset 0 1px 0 #FFFFFF;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow: 0 -8px 24px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Staggered Entrance */
+    .stagger-item {
+      opacity: 0;
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .stagger-1 { animation-delay: 0.04s; }
+    .stagger-2 { animation-delay: 0.09s; }
+    .stagger-3 { animation-delay: 0.14s; }
+    .stagger-4 { animation-delay: 0.19s; }
+    .stagger-5 { animation-delay: 0.24s; }
+
+    /* Toggle switch */
+    .toggle-checkbox:checked + .toggle-label {
+      background: linear-gradient(135deg, #3DA0D4, #267AA8);
+    }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-screen {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-modal {
+      animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Toggle switch */
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #3592C4;
+    }
+    .toggle-checkbox:checked + .toggle-label .toggle-dot {
+      transform: translateX(18px);
+    }
+
+    /* Responsive Phone Frame */
+    .phone-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .phone-frame {
+      width: 100%;
+      height: 100vh;
+      background-color: #FFFFFF;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .phone-wrapper {
+        padding: 24px 16px;
+      }
+      .phone-frame {
+        width: 390px;
+        height: 844px;
+        border-radius: 40px;
+        border: 8px solid #1E293B;
+        box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.05);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Outer Desktop Wrapper -->
+  <div class="phone-wrapper">
+    <!-- Smartphone Frame -->
+    <div class="phone-frame" id="app-frame">
+
+      <!-- Simulated Status Bar (Visible on sm+ frames) -->
+      <div class="hidden sm:flex items-center justify-between px-7 pt-3 pb-2 bg-white text-[12px] font-semibold text-slate-900 select-none shrink-0 z-30" id="status-bar">
+        <span id="status-clock">09:41</span>
+        <div class="w-24 h-5 bg-slate-900 rounded-full mx-auto"></div>
+        <div class="flex items-center gap-1.5 text-slate-800">
+          <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+          <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+          <i data-lucide="battery-full" class="w-4 h-4"></i>
+        </div>
+      </div>
+
+      <!-- Toast Notification (Inside phone frame) -->
+      <div id="toast" class="pointer-events-none fixed sm:absolute top-4 sm:top-14 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-all duration-300 -translate-y-2 w-[90%] max-w-[340px]">
+        <div class="bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
+          <span id="toast-message">Aksi berhasil dilakukan</span>
+        </div>
+      </div>
+
+      <!-- Main Dynamic Screen Container -->
+      <main id="screen-container" class="flex-1 overflow-y-auto screen-scroll bg-[#F4F8FB] relative">
+        <!-- Screens will be rendered dynamically here -->
+      </main>
+
+      <!-- Bottom Navigation Bar (Hidden on Splash, Onboarding, Login) -->
+      <nav id="bottom-nav" class="hidden glass-nav px-2 py-2 shrink-0 z-30">
+        <div class="grid grid-cols-5 gap-1">
+          <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn active:scale-[0.94] flex flex-col items-center justify-center py-1.5 rounded-xl transition-all text-teal-700">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-[10px] font-semibold mt-1">Beranda</span>
+          </button>
+          <button onclick="navigateTo('keuangan')" data-nav="keuangan" class="nav-btn active:scale-[0.94] flex flex-col items-center justify-center py-1.5 rounded-xl transition-all text-slate-400 hover:text-slate-600">
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium mt-1">Keuangan</span>
+          </button>
+          <button onclick="navigateTo('info')" data-nav="info" class="nav-btn active:scale-[0.94] flex flex-col items-center justify-center py-1.5 rounded-xl transition-all text-slate-400 hover:text-slate-600">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium mt-1">Info</span>
+          </button>
+          <button onclick="navigateTo('komunitas')" data-nav="komunitas" class="nav-btn active:scale-[0.94] flex flex-col items-center justify-center py-1.5 rounded-xl transition-all text-slate-400 hover:text-slate-600">
+            <i data-lucide="users" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium mt-1">Komunitas</span>
+          </button>
+          <button onclick="navigateTo('profil')" data-nav="profil" class="nav-btn active:scale-[0.94] flex flex-col items-center justify-center py-1.5 rounded-xl transition-all text-slate-400 hover:text-slate-600">
+            <i data-lucide="user" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium mt-1">Profil</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Reusable Bottom-Sheet Modal Overlay -->
+      <div id="modal-overlay" class="hidden absolute inset-0 bg-slate-900/40 backdrop-blur-[1px] z-40 flex items-end justify-center" onclick="closeModalOnBackdrop(event)">
+        <div id="modal-content" class="bg-white w-full rounded-t-[28px] max-h-[85%] overflow-y-auto screen-scroll p-5 animate-modal border-t border-slate-100">
+          <!-- Modal content injected dynamically -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Application Logic & State -->
+  <script>
+    // Safe localStorage wrapper
+    const STORAGE_KEY = 'rantara_app_state_v1';
+
+    const DEFAULT_STATE = {
+      screen: 'splash',
+      onboardingSlide: 0,
+      authTab: 'login',
+      txFilter: 'Semua',
+      infoFilter: 'Semua',
+      tipsFilter: 'Semua',
+      komunitasTab: 'forum',
+      notificationsEnabled: true,
+
+      user: {
+        name: 'Nadia Putri',
+        firstName: 'Nadia',
+        subtitle: 'Mahasiswa Semester 4 · Tinggal di Kos',
+        kos: 'Kos Harmoni',
+        email: 'nadia.putri@student.ac.id',
+        phone: '0812-3456-7890'
+      },
+
+      transactions: [
+        { id: 'tx1', type: 'income', title: 'Uang bulanan dari orang tua', category: 'Kiriman', amount: 2000000, date: '01 Des' },
+        { id: 'tx2', type: 'expense', title: 'Bayar kos bulanan', category: 'Kos', amount: 750000, date: '02 Des' },
+        { id: 'tx3', type: 'expense', title: 'Makan siang warteg', category: 'Makan', amount: 22000, date: '05 Des' },
+        { id: 'tx4', type: 'expense', title: 'Laundry kiloan 3kg', category: 'Kebutuhan', amount: 24000, date: '06 Des' },
+        { id: 'tx5', type: 'expense', title: 'Isi kuota internet', category: 'Pendidikan', amount: 65000, date: '08 Des' }
+      ],
+
+      reminders: [
+        { id: 'r1', title: 'Bayar tagihan kos', time: 'Tgl 2 · 09:00', category: 'Keuangan', done: false },
+        { id: 'r2', title: 'Jadwal kuliah pagi', time: 'Besok · 07:30', category: 'Kuliah', done: false },
+        { id: 'r3', title: 'Menabung mingguan', time: 'Jumat · 19:00', category: 'Keuangan', done: false },
+        { id: 'r4', title: 'Minum air 2L', time: 'Setiap hari', category: 'Kesehatan', done: true },
+        { id: 'r5', title: 'Belanja kebutuhan bulanan', time: 'Sabtu · 10:00', category: 'Harian', done: false },
+        { id: 'r6', title: 'Istirahat cukup', time: '22:30', category: 'Kesehatan', done: false }
+      ],
+
+      infoDirectory: [
+        { id: 'i1', name: 'Warteg Berkah Jaya', category: 'Tempat Makan', dist: '150 m dari kos', hours: '07:00 - 21:30', note: 'Harga ramah mahasiswa mulai Rp12.000' },
+        { id: 'i2', name: 'Kopi & Ruang Baca Teduh', category: 'Tempat Belajar', dist: '400 m dari kos', hours: '08:00 - 23:00', note: 'WiFi cepat & banyak stopkontak' },
+        { id: 'i3', name: 'Clean & Fresh Laundry', category: 'Laundry', dist: '120 m dari kos', hours: '07:00 - 20:00', note: 'Bisa kiloan express 1 hari selesai' },
+        { id: 'i4', name: 'Apotek Sehat Mandiri', category: 'Apotek', dist: '300 m dari kos', hours: '24 Jam', note: 'Tersedia obat bebas & vitamin' },
+        { id: 'i5', name: 'Halte Bus Kampus Utama', category: 'Transportasi', dist: '250 m dari kos', hours: '06:00 - 21:00', note: 'Rute langsung menuju gerbang kampus' },
+        { id: 'i6', name: 'Info Kos Harmoni', category: 'Info Kos', dist: 'Lokasi kamu', hours: 'Gerbang 22:30', note: 'Air PDAM, WiFi lantai 2, parkir motor' },
+        { id: 'i7', name: 'Dapur Bu Sari', category: 'Tempat Makan', dist: '220 m dari kos', hours: '10:00 - 20:00', note: 'Spesial nasi ayam & sayur asem' }
+      ],
+
+      emergencyContacts: [
+        { name: 'Ibu (Keluarga)', role: 'Kontak Utama', phone: '0811-2233-4455', icon: 'heart' },
+        { name: 'Bu Rina (Pemilik Kos)', role: 'Kos Harmoni', phone: '0813-9988-7766', icon: 'home' },
+        { name: 'Ambulans / IGD', role: 'Darurat Medis', phone: '119', icon: 'ambulance' },
+        { name: 'Keamanan Kampus', role: 'Pos Utama 24 Jam', phone: '022-8765-4321', icon: 'shield-alert' }
+      ],
+
+      tips: [
+        {
+          id: 't1',
+          category: 'Menghemat Uang',
+          title: 'Atur Jatah Harian dengan Metode 50/30/20',
+          summary: 'Cara sederhana agar uang bulanan cukup sampai akhir bulan tanpa stres.',
+          readTime: '3 mnt baca',
+          points: [
+            'Alokasikan 50% untuk kebutuhan pokok (kos, makan, transportasi).',
+            'Sisihkan 30% untuk kebutuhan penunjang (kuota, nongkrong sewajarnya).',
+            'Simpan 20% di awal bulan untuk tabungan atau dana darurat.',
+            'Catat setiap pengeluaran kecil agar tidak terjadi kebocoran halus.'
+          ]
+        },
+        {
+          id: 't2',
+          category: 'Mengatasi Homesick',
+          title: 'Tetap Terhubung Tanpa Merasa Terisolasi',
+          summary: 'Tips ringan menghadapi rasa rindu rumah saat minggu pertama kuliah.',
+          readTime: '4 mnt baca',
+          points: [
+            'Jadwalkan video call rutin bersama keluarga di akhir pekan.',
+            'Ciptakan suasana kamar kos yang nyaman dan akrab.',
+            'Ikut kegiatan kecil di kampus atau komunitas sesama anak rantau.',
+            'Izinkan diri sendiri beristirahat saat merasa lelah beradaptasi.'
+          ]
+        },
+        {
+          id: 't3',
+          category: 'Hidup Mandiri',
+          title: 'Daftar Perlengkapan Wajib di Kamar Kos',
+          summary: 'Barang esensial yang mempermudah rutinitas sehari-hari anak rantau.',
+          readTime: '3 mnt baca',
+          points: [
+            'Kotak P3K sederhana berisi obat demam, plester, dan minyak kayu putih.',
+            'Stopkontak ekstensi yang aman untuk meja belajar.',
+            'Wadah makanan kedap udara untuk menyimpan lauk atau camilan.',
+            'Gembok cadangan dan tempat jemuran lipat.'
+          ]
+        },
+        {
+          id: 't4',
+          category: 'Mengatur Waktu',
+          title: 'Menyeimbangkan Kuliah, Tugas, dan Istirahat',
+          summary: 'Gunakan blok waktu sederhana agar semua kegiatan berjalan rapi.',
+          readTime: '3 mnt baca',
+          points: [
+            'Tulis maksimal 3 prioritas utama setiap pagi.',
+            'Gunakan fitur Pengingat untuk tenggat bayar kos dan jadwal kuliah.',
+            'Hindari begadang rutin agar fokus kuliah pagi tetap terjaga.'
+          ]
+        },
+        {
+          id: 't5',
+          category: 'Menjaga Kesehatan',
+          title: 'Pola Makan & Tidur Praktis untuk Anak Kos',
+          summary: 'Langkah mudah menjaga imun tubuh saat jauh dari pengawasan orang tua.',
+          readTime: '3 mnt baca',
+          points: [
+            'Selalu siapkan botol minum di meja belajar dan targetkan 2L per hari.',
+            'Tambahkan sayur atau buah minimal satu kali dalam menu harian.',
+            'Usahakan tidur minimal 7 jam meski sedang banyak tugas.'
+          ]
+        },
+        {
+          id: 't6',
+          category: 'Perencanaan Keuangan',
+          title: 'Membangun Dana Darurat Kecil dari Uang Saku',
+          summary: 'Tidak harus besar, yang penting konsisten setiap bulan.',
+          readTime: '4 mnt baca',
+          points: [
+            'Mulai dengan menyisihkan Rp10.000–Rp20.000 per minggu.',
+            'Pisahkan rekening tabungan dari rekening jajan harian.',
+            'Gunakan hanya untuk keadaan mendesak seperti sakit atau perbaikan laptop.'
+          ]
+        }
+      ],
+
+      forumPosts: [
+        {
+          id: 'p1',
+          name: 'Bima Pratama',
+          initials: 'BP',
+          time: '2 jam lalu',
+          tag: 'Cerita Rantau',
+          content: 'Baru sadar ternyata masak nasi sendiri di rice cooker mini + beli lauk di warteg lumayan banget nghemat sampai 300 ribu sebulan. Ada rekomendasi lauk tahan lama?',
+          likes: 14,
+          liked: false
+        },
+        {
+          id: 'p2',
+          name: 'Siti Rahma',
+          initials: 'SR',
+          time: '5 jam lalu',
+          tag: 'Info Kos',
+          content: 'Buat teman-teman yang cari tempat nugas tenang sekitar gerbang selatan, Kopi Teduh lantai 2 sepi banget kalau pagi dan WiFi-nya kencang!',
+          likes: 9,
+          liked: true
+        },
+        {
+          id: 'p3',
+          name: 'Raka Mahendra',
+          initials: 'RM',
+          time: '1 hari lalu',
+          tag: 'Homesick',
+          content: 'Kadang capek juga ya ngurus semua sendiri dari laundry sampai bayar kos. Semangat buat kita semua yang lagi berjuang di perantauan!',
+          likes: 23,
+          liked: false
+        }
+      ],
+
+      sharedItems: [
+        { id: 's1', name: 'Rak Buku Portable 3 Susun', owner: 'Dimas A.', status: 'Tersedia', note: 'Kondisi mulus, cocok buat sudut kamar kos.' },
+        { id: 's2', name: 'Setrika Listrik Philips', owner: 'Tania W.', status: 'Tersedia', note: 'Bisa dipinjam harian untuk keperluan presentasi.' },
+        { id: 's3', name: 'Buku Referensi Pengantar Desain', owner: 'Arif N.', status: 'Dipinjamkan', note: 'Kembali tersedia minggu depan.' },
+        { id: 's4', name: 'Rice Cooker Mini 0.8L', owner: 'Nadia P.', status: 'Tersedia', note: 'Cocok buat mahasiswa yang baru pindah kos.' }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          // Merge safely and always start smoothly if saved
+          return { ...DEFAULT_STATE, ...parsed };
+        }
+      } catch (e) {
+        console.warn('localStorage unavailable, using memory state');
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore quota or sandbox errors
+      }
+    }
+
+    let state = loadState();
+    let toastTimer = null;
+
+    // Helpers
+    function formatRupiah(num) {
+      return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    function getFinanceSummary() {
+      const income = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+      const expense = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+      const balance = income - expense;
+      const ratio = income > 0 ? Math.min(100, Math.round((expense / income) * 100)) : 0;
+      return { income, expense, balance, ratio };
+    }
+
+    // Navigation
+    function navigateTo(screenName) {
+      state.screen = screenName;
+      saveState();
+      render();
+      const container = document.getElementById('screen-container');
+      container.scrollTop = 0;
+    }
+
+    function updateBottomNav() {
+      const nav = document.getElementById('bottom-nav');
+      const hideOn = ['splash', 'onboarding', 'login'];
+      if (hideOn.includes(state.screen)) {
+        nav.classList.add('hidden');
+        return;
+      }
+      nav.classList.remove('hidden');
+
+      const activeTab = (state.screen === 'pengingat' || state.screen === 'tips') ? 'beranda' : state.screen;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const key = btn.getAttribute('data-nav');
+        if (key === activeTab) {
+          btn.classList.remove('text-slate-400', 'hover:text-slate-600');
+          btn.classList.add('text-teal-700');
+          btn.querySelector('span').classList.add('font-semibold');
+          btn.querySelector('span').classList.remove('font-medium');
+        } else {
+          btn.classList.add('text-slate-400', 'hover:text-slate-600');
+          btn.classList.remove('text-teal-700');
+          btn.querySelector('span').classList.remove('font-semibold');
+          btn.querySelector('span').classList.add('font-medium');
+        }
+      });
+    }
+
+    // Modal Helpers
+    function openModal(htmlContent) {
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = htmlContent;
+      overlay.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'modal-overlay') {
+        closeModal();
+      }
+    }
+
+    // ========================
+    // CRAFTED BRAND LOGO SVGs (Clean Vector Compass + Roof Wordmark)
+    // ========================
+    function getRantaraIcon(sizeClass = 'w-10 h-10', darkOnLight = false) {
+      const bgGrad = darkOnLight
+        ? 'bg-gradient-to-br from-[#3DA0D4] via-[#3592C4] to-[#267AA8] text-white shadow-[0_10px_20px_-6px_rgba(38,122,168,0.45)] ring-1 ring-white/30'
+        : 'bg-white/18 backdrop-blur-md text-white shadow-[0_14px_30px_-8px_rgba(15,23,42,0.22)] ring-1 ring-white/35';
+      const starDark = darkOnLight ? '#D4E9F6' : '#DCEEF8';
+      return `
+        <div class="${sizeClass} rounded-[28%] ${bgGrad} flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-[74%] h-[74%]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ikon Kompas Rantara">
+            <!-- Outer crisp vector compass ring -->
+            <circle cx="32" cy="32" r="23" stroke="currentColor" stroke-width="3.6" />
+            <!-- Minimal 4-point two-tone compass star with gentle sway -->
+            <g class="animate-compass-sway">
+              <path d="M32 13L38.5 32L32 32Z" fill="#FFFFFF"/>
+              <path d="M32 13L25.5 32L32 32Z" fill="${starDark}"/>
+              <path d="M32 51L25.5 32L32 32Z" fill="#FFFFFF" fill-opacity="0.82"/>
+              <path d="M32 51L38.5 32L32 32Z" fill="${starDark}" fill-opacity="0.72"/>
+              <path d="M13 32L32 26.5L32 32Z" fill="#FFFFFF" fill-opacity="0.88"/>
+              <path d="M51 32L32 37.5L32 32Z" fill="${starDark}" fill-opacity="0.8"/>
+              <circle cx="32" cy="32" r="3.4" fill="#267AA8" stroke="#FFFFFF" stroke-width="1.8"/>
+            </g>
+          </svg>
+        </div>
+      `;
+    }
+
+    function getRantaraWordmark(light = true, animated = false) {
+      const textColor = light ? '#FFFFFF' : '#3592C4';
+      const roofColor = light ? '#EAF4FA' : '#3592C4';
+      const dotColor = light ? '#FFFFFF' : '#60A8CF';
+      return `
+        <svg viewBox="0 0 260 100" class="w-[214px] h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="rantara">
+          <!-- Rounded gable roof (atap rumah segitiga lembut) above wordmark -->
+          <path
+            d="M44 36L121 9C126.5 7 133.5 7 139 9L216 36"
+            stroke="${roofColor}"
+            stroke-width="6.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="${animated ? 'animate-arc-draw' : ''}"
+          />
+          <!-- Friendly floating dot accent at roof peak -->
+          <circle
+            cx="130"
+            cy="24"
+            r="4.5"
+            fill="${dotColor}"
+            class="${animated ? 'animate-dot-pop' : ''}"
+          />
+          <!-- Clean rounded lowercase wordmark -->
+          <text
+            x="130"
+            y="82"
+            text-anchor="middle"
+            fill="${textColor}"
+            font-family="'Plus Jakarta Sans', system-ui, sans-serif"
+            font-size="56"
+            font-weight="800"
+            letter-spacing="-2.4"
+          >rantara</text>
+        </svg>
+      `;
+    }
+
+    // ========================
+    // SCREEN RENDERERS
+    // ========================
+
+    function renderSplash() {
+      return `
+        <div class="min-h-full bg-gradient-to-br from-[#3EA2D6] via-[#3592C4] to-[#23719C] flex flex-col items-center justify-between px-8 py-14 animate-screen text-center relative overflow-hidden">
+          <!-- Ambient Glowing Orbs -->
+          <div class="pointer-events-none absolute top-14 -left-16 w-52 h-52 rounded-full bg-[#7EC2E6]/40 blur-3xl animate-orb-pulse"></div>
+          <div class="pointer-events-none absolute bottom-20 -right-12 w-56 h-56 rounded-full bg-[#EAF4FA]/25 blur-3xl animate-orb-pulse" style="animation-delay: 2.2s;"></div>
+
+          <!-- Layered Animated Organic Swirls -->
+          <svg class="pointer-events-none absolute -top-10 -left-14 w-64 h-64 text-[#74B9DE] opacity-55 animate-swirl-a" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 95C20 55 55 30 95 45C130 58 145 95 120 125C95 155 50 140 60 105C68 78 98 76 105 95" stroke="currentColor" stroke-width="26" stroke-linecap="round"/>
+          </svg>
+          <svg class="pointer-events-none absolute -bottom-16 -right-12 w-72 h-72 text-[#74B9DE] opacity-50 animate-swirl-b" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 165C55 110 95 100 115 140C135 180 175 160 190 95C198 60 185 35 160 30" stroke="currentColor" stroke-width="28" stroke-linecap="round"/>
+          </svg>
+          <div class="pointer-events-none absolute top-[46%] -right-9 w-28 h-28 rounded-full border-[14px] border-white/15 animate-swirl-a"></div>
+
+          <div class="h-4 relative z-10"></div>
+          <div class="flex flex-col items-center relative z-10 animate-float-bob">
+            <div class="relative mb-4">
+              <div class="pointer-events-none absolute inset-0 rounded-[28%] bg-white/30 blur-xl scale-110"></div>
+              ${getRantaraIcon('w-24 h-24', false, true)}
+            </div>
+            ${getRantaraWordmark(true, true)}
+            <p class="text-[13px] text-[#EAF4FA] mt-2 max-w-[245px] leading-relaxed font-medium drop-shadow-sm">
+              Teman setia menjalani kehidupan mahasiswa rantau
+            </p>
+          </div>
+          <div class="w-full space-y-3 relative z-10">
+            <button onclick="state.onboardingSlide=0; navigateTo('onboarding')" class="w-full bg-white hover:bg-[#EAF4FA] active:scale-[0.97] transition-all text-[#267AA8] font-bold py-3.5 rounded-2xl text-sm shadow-[0_14px_28px_-6px_rgba(15,23,42,0.24)] ring-1 ring-white/80">
+              Mulai
+            </button>
+            <p class="text-[11px] text-white/85 font-medium tracking-wide">Teratur · Mandiri · Terhubung</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOnboarding() {
+      const slides = [
+        {
+          icon: 'wallet',
+          title: 'Kelola Keuangan Lebih Teratur',
+          desc: 'Catat pemasukan dan pengeluaran bulanan dengan mudah agar uang saku tetap terkendali sampai akhir bulan.'
+        },
+        {
+          icon: 'bell-ring',
+          title: 'Pengingat & Info Sekitar Kos',
+          desc: 'Jangan lewatkan jadwal kuliah atau tagihan kos, serta temukan tempat makan, laundry, dan apotek terdekat.'
+        },
+        {
+          icon: 'users',
+          title: 'Tips & Komunitas Anak Rantau',
+          desc: 'Dapatkan tips hidup mandiri dan ruang berbagi cerita bersama sesama mahasiswa rantau.'
+        }
+      ];
+      const current = slides[state.onboardingSlide];
+      const isLast = state.onboardingSlide === slides.length - 1;
+
+      return `
+        <div class="min-h-full bg-gradient-to-b from-[#FFFFFF] via-[#F9FCFE] to-[#EAF4FA]/70 flex flex-col justify-between px-7 py-8 animate-screen">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              ${getRantaraIcon('w-7 h-7', true)}
+              <span class="font-extrabold text-sm tracking-tight text-slate-900">rantara</span>
+            </div>
+            <button onclick="navigateTo('login')" class="text-xs font-semibold text-slate-400 hover:text-slate-600 px-2 py-1 active:scale-[0.96] transition">
+              Lewati
+            </button>
+          </div>
+
+          <div class="flex flex-col items-center text-center px-2">
+            <div class="relative mb-8 animate-float-bob">
+              <div class="absolute inset-0 bg-[#60A8CF]/25 rounded-[32px] blur-xl scale-110"></div>
+              <div class="relative w-28 h-28 rounded-[32px] bg-gradient-to-br from-[#FFFFFF] to-[#EAF4FA] border border-white shadow-[0_18px_36px_-10px_rgba(53,146,196,0.28)] flex items-center justify-center">
+                <i data-lucide="${current.icon}" class="w-12 h-12 text-[#3592C4]"></i>
+              </div>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 leading-snug max-w-[260px]">
+              ${current.title}
+            </h2>
+            <p class="text-sm text-slate-500 mt-3 leading-relaxed max-w-[280px]">
+              ${current.desc}
+            </p>
+
+            <!-- Indicator Dots -->
+            <div class="flex items-center gap-2 mt-8">
+              ${slides.map((_, idx) => `
+                <button onclick="state.onboardingSlide=${idx}; render();" class="h-2 rounded-full transition-all duration-300 ${idx === state.onboardingSlide ? 'w-7 bg-gradient-to-r from-[#3DA0D4] to-[#267AA8] shadow-sm' : 'w-2 bg-slate-200'}"></button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="w-full space-y-2.5">
+            ${isLast ? `
+              <button onclick="navigateTo('login')" class="w-full btn-primary-depth btn-primary-pulse active:scale-[0.97] transition text-white font-semibold py-3.5 rounded-2xl text-sm">
+                Masuk
+              </button>
+            ` : `
+              <button onclick="state.onboardingSlide++; render();" class="w-full btn-primary-depth active:scale-[0.97] transition text-white font-semibold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
+                <span>Lanjut</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLogin() {
+      const isLogin = state.authTab === 'login';
+      return `
+        <div class="min-h-full bg-gradient-to-b from-[#F4F9FD] to-[#FFFFFF] flex flex-col justify-between px-7 py-10 animate-screen">
+          <div>
+            <div class="flex items-center gap-2.5 mb-8">
+              ${getRantaraIcon('w-11 h-11', true, true)}
+              <span class="font-extrabold text-xl tracking-tight text-slate-900">rantara</span>
+            </div>
+
+            <h2 class="text-2xl font-bold text-slate-900">
+              ${isLogin ? 'Selamat datang kembali' : 'Buat akun baru'}
+            </h2>
+            <p class="text-sm text-slate-500 mt-1.5">
+              ${isLogin ? 'Masuk untuk melanjutkan aktivitas rantau kamu.' : 'Daftar singkat untuk mulai mengatur kehidupan kos.'}
+            </p>
+
+            <!-- Toggle Tab -->
+            <div class="grid grid-cols-2 bg-slate-200/70 p-1 rounded-2xl mt-6 shadow-inner">
+              <button onclick="state.authTab='login'; render();" class="py-2 text-xs font-semibold rounded-xl transition-all ${isLogin ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}">
+                Login
+              </button>
+              <button onclick="state.authTab='register'; render();" class="py-2 text-xs font-semibold rounded-xl transition-all ${!isLogin ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}">
+                Daftar
+              </button>
+            </div>
+
+            <!-- Form -->
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-4 mt-6">
+              ${!isLogin ? `
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+                  <input type="text" placeholder="Nadia Putri" value="${state.user.name}" class="w-full px-4 py-3 text-sm bg-white border border-slate-200/90 rounded-2xl shadow-sm focus:outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100 transition" />
+                </div>
+              ` : ''}
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email</label>
+                <input type="email" placeholder="nama@email.com" value="${state.user.email}" class="w-full px-4 py-3 text-sm bg-white border border-slate-200/90 rounded-2xl shadow-sm focus:outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100 transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                <input type="password" placeholder="••••••••" value="12345678" class="w-full px-4 py-3 text-sm bg-white border border-slate-200/90 rounded-2xl shadow-sm focus:outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100 transition" />
+              </div>
+
+              <button type="submit" class="w-full btn-primary-depth active:scale-[0.97] transition text-white font-semibold py-3.5 rounded-2xl text-sm mt-2">
+                Masuk ke Beranda
+              </button>
+            </form>
+          </div>
+
+          <p class="text-[11px] text-center text-slate-400 mt-6">
+            Langsung masuk tanpa perlu autentikasi asli
+          </p>
+        </div>
+      `;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      navigateTo('beranda');
+      showToast('Selamat datang di Rantara, Nadia!');
+    }
+
+    function renderBeranda() {
+      const { income, expense, balance } = getFinanceSummary();
+      const topReminders = state.reminders.filter(r => !r.done).slice(0, 3);
+      const featuredTip = state.tips[0];
+
+      return `
+        <div class="p-5 space-y-5 pb-8 animate-screen">
+          <!-- Header Greeting -->
+          <div class="flex items-center justify-between stagger-item stagger-1">
+            <div class="flex items-center gap-2.5">
+              ${getRantaraIcon('w-9 h-9', true, false)}
+              <div>
+                <h1 class="text-lg font-bold text-slate-900 leading-tight">Halo, ${state.user.firstName}!</h1>
+                <p class="text-[11px] text-slate-500">Semester 4 · ${state.user.kos}</p>
+              </div>
+            </div>
+            <button onclick="navigateTo('pengingat')" class="w-10 h-10 rounded-2xl card-elevated flex items-center justify-center text-slate-700 relative hover:bg-slate-50 active:scale-[0.94] transition">
+              <i data-lucide="bell" class="w-5 h-5"></i>
+              ${topReminders.length > 0 ? `<span class="w-2.5 h-2.5 bg-[#3592C4] ring-2 ring-white rounded-full absolute top-2 right-2 animate-pulse"></span>` : ''}
+            </button>
+          </div>
+
+          <!-- Finance Summary Card -->
+          <div class="card-hero-blue finance-shimmer text-white rounded-3xl p-5 relative overflow-hidden stagger-item stagger-2">
+            <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/12"></div>
+            <div class="absolute -left-8 -bottom-10 w-24 h-24 rounded-full bg-[#60A8CF]/30"></div>
+            <div class="flex items-center justify-between relative z-10">
+              <span class="text-xs font-medium text-white/90">Keuangan Bulan Ini</span>
+              <button onclick="navigateTo('keuangan')" class="text-[11px] font-semibold bg-white/22 hover:bg-white/32 active:scale-[0.95] backdrop-blur-sm px-3 py-1 rounded-full transition ring-1 ring-white/25">
+                Detail
+              </button>
+            </div>
+            <p class="text-2xl font-extrabold mt-2 tracking-tight relative z-10 drop-shadow-sm">${formatRupiah(balance)}</p>
+            <p class="text-[11px] text-white/85 mt-0.5 relative z-10">Sisa saldo saat ini</p>
+
+            <div class="grid grid-cols-2 gap-3 mt-4 pt-3.5 border-t border-white/20 relative z-10">
+              <div>
+                <div class="flex items-center gap-1 text-[11px] text-white/85">
+                  <i data-lucide="arrow-down-left" class="w-3.5 h-3.5 text-white"></i>
+                  <span>Pemasukan</span>
+                </div>
+                <p class="text-sm font-bold mt-0.5">${formatRupiah(income)}</p>
+              </div>
+              <div>
+                <div class="flex items-center gap-1 text-[11px] text-white/85">
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-rose-200"></i>
+                  <span>Pengeluaran</span>
+                </div>
+                <p class="text-sm font-bold mt-0.5">${formatRupiah(expense)}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Menu Grid (5 Categories) -->
+          <div class="stagger-item stagger-3">
+            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">Akses Cepat</h2>
+            <div class="grid grid-cols-5 gap-2">
+              <button onclick="navigateTo('keuangan')" class="flex flex-col items-center gap-1.5 group active:scale-[0.94] transition">
+                <div class="w-12 h-12 rounded-2xl icon-tile-elevated flex items-center justify-center text-teal-700 group-hover:scale-105 transition">
+                  <i data-lucide="wallet" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-600">Keuangan</span>
+              </button>
+              <button onclick="navigateTo('pengingat')" class="flex flex-col items-center gap-1.5 group active:scale-[0.94] transition">
+                <div class="w-12 h-12 rounded-2xl icon-tile-elevated flex items-center justify-center text-teal-700 group-hover:scale-105 transition">
+                  <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-600">Pengingat</span>
+              </button>
+              <button onclick="navigateTo('info')" class="flex flex-col items-center gap-1.5 group active:scale-[0.94] transition">
+                <div class="w-12 h-12 rounded-2xl icon-tile-elevated flex items-center justify-center text-teal-700 group-hover:scale-105 transition">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-600">Info Umum</span>
+              </button>
+              <button onclick="navigateTo('tips')" class="flex flex-col items-center gap-1.5 group active:scale-[0.94] transition">
+                <div class="w-12 h-12 rounded-2xl icon-tile-elevated flex items-center justify-center text-teal-700 group-hover:scale-105 transition">
+                  <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-600">Tips</span>
+              </button>
+              <button onclick="navigateTo('komunitas')" class="flex flex-col items-center gap-1.5 group active:scale-[0.94] transition">
+                <div class="w-12 h-12 rounded-2xl icon-tile-elevated flex items-center justify-center text-teal-700 group-hover:scale-105 transition">
+                  <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-600">Komunitas</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Nearest Reminders Preview -->
+          <div class="card-elevated rounded-3xl p-4 stagger-item stagger-4">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-bold text-slate-900">Pengingat Terdekat</h2>
+              <button onclick="navigateTo('pengingat')" class="text-xs font-semibold text-teal-700 hover:underline">
+                Lihat semua
+              </button>
+            </div>
+            ${topReminders.length === 0 ? `
+              <p class="text-xs text-slate-400 py-3 text-center">Semua pengingat hari ini sudah selesai!</p>
+            ` : `
+              <div class="space-y-2.5">
+                ${topReminders.map(r => `
+                  <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-[#F4F9FD] border border-[#D4E9F6]/60">
+                    <button onclick="toggleReminder('${r.id}')" class="w-5 h-5 rounded-md border border-slate-300 bg-white flex items-center justify-center shrink-0 hover:border-teal-600 active:scale-90 transition">
+                      ${r.done ? `<i data-lucide="check" class="w-3.5 h-3.5 text-teal-700"></i>` : ''}
+                    </button>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-xs font-semibold text-slate-800 truncate">${r.title}</p>
+                      <p class="text-[11px] text-slate-500">${r.time}</p>
+                    </div>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-teal-700 shadow-sm">${r.category}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- Tips Hari Ini Teaser -->
+          <button onclick="openTipModal('${featuredTip.id}')" class="w-full text-left bg-gradient-to-r from-[#EAF4FA] to-[#F4FAFE] border border-[#D4E9F6] rounded-3xl p-4 flex items-center gap-3.5 shadow-[0_8px_20px_-8px_rgba(53,146,196,0.2)] hover:shadow-[0_12px_24px_-8px_rgba(53,146,196,0.28)] active:scale-[0.98] transition stagger-item stagger-5">
+            <div class="w-11 h-11 rounded-2xl bg-white shadow-sm border border-[#D4E9F6] flex items-center justify-center shrink-0 text-teal-700">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Tips Hari Ini</span>
+              <p class="text-xs font-bold text-slate-900 mt-0.5 line-clamp-1">${featuredTip.title}</p>
+              <p class="text-[11px] text-slate-600 mt-0.5 line-clamp-1">${featuredTip.summary}</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-teal-700 shrink-0"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderKeuangan() {
+      const { income, expense, balance, ratio } = getFinanceSummary();
+      const filters = ['Semua', 'Pemasukan', 'Pengeluaran'];
+      const filtered = state.transactions.filter(t => {
+        if (state.txFilter === 'Pemasukan') return t.type === 'income';
+        if (state.txFilter === 'Pengeluaran') return t.type === 'expense';
+        return true;
+      });
+
+      const barColor = ratio >= 80 ? 'bg-rose-500' : (ratio >= 50 ? 'bg-amber-500' : 'bg-teal-600');
+      const statusText = ratio >= 80 ? 'Pengeluaran cukup tinggi, yuk rem sedikit.' : (ratio >= 50 ? 'Pengeluaran masih dalam batas wajar.' : 'Keuangan bulan ini sangat terkendali!');
+
+      return `
+        <div class="p-5 space-y-5 pb-8 animate-screen">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-xl font-bold text-slate-900">Keuangan</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Kelola pemasukan & pengeluaran kos</p>
+            </div>
+          </div>
+
+          <!-- Monthly Balance Summary Card -->
+          <div class="card-elevated rounded-3xl p-5 space-y-4 stagger-item stagger-1">
+            <div>
+              <p class="text-xs font-medium text-slate-500">Sisa Saldo Bulanan</p>
+              <p class="text-2xl font-extrabold text-slate-900 mt-1">${formatRupiah(balance)}</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+              <div class="bg-gradient-to-br from-[#EAF4FA] to-[#F4FAFE] border border-[#D4E9F6] rounded-2xl p-3">
+                <p class="text-[11px] font-medium text-teal-800">Pemasukan</p>
+                <p class="text-sm font-bold text-teal-700 mt-0.5">${formatRupiah(income)}</p>
+              </div>
+              <div class="bg-gradient-to-br from-rose-50 to-rose-50/40 border border-rose-100 rounded-2xl p-3">
+                <p class="text-[11px] font-medium text-rose-800">Pengeluaran</p>
+                <p class="text-sm font-bold text-rose-600 mt-0.5">${formatRupiah(expense)}</p>
+              </div>
+            </div>
+
+            <!-- Simple Spending Evaluation Progress Bar -->
+            <div>
+              <div class="flex items-center justify-between text-[11px] mb-1.5">
+                <span class="font-semibold text-slate-700">Rasio Pengeluaran</span>
+                <span class="font-bold text-slate-900">${ratio}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden shadow-inner">
+                <div class="h-full ${barColor} rounded-full transition-all duration-700 ease-out" style="width: ${ratio}%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1.5">${statusText}</p>
+            </div>
+
+            <button onclick="openAddTransactionModal()" class="w-full btn-primary-depth active:scale-[0.97] transition text-white font-semibold py-3 rounded-2xl text-xs flex items-center justify-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Tambah Transaksi</span>
+            </button>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            ${filters.map(f => `
+              <button onclick="state.txFilter='${f}'; render();" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 ${state.txFilter === f ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600'}">
+                ${f}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Transaction History -->
+          <div class="space-y-2.5">
+            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Riwayat Transaksi</h2>
+            ${filtered.length === 0 ? `
+              <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-400">
+                Belum ada transaksi di kategori ini.
+              </div>
+            ` : filtered.map(t => `
+              <div class="bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${t.type === 'income' ? 'bg-teal-50 text-teal-700' : 'bg-rose-50 text-rose-600'}">
+                  <i data-lucide="${t.type === 'income' ? 'arrow-down-left' : 'arrow-up-right'}" class="w-4 h-4"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-semibold text-slate-900 truncate">${t.title}</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${t.category} · ${t.date}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-xs font-bold ${t.type === 'income' ? 'text-teal-700' : 'text-rose-600'}">
+                    ${t.type === 'income' ? '+' : '-'}${formatRupiah(t.amount)}
+                  </p>
+                  <button onclick="deleteTransaction('${t.id}')" class="text-[10px] text-slate-400 hover:text-rose-600 mt-0.5">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openAddTransactionModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">Tambah Transaksi</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <form onsubmit="submitTransaction(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jenis Transaksi</label>
+              <select id="tx-type" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-700">
+                <option value="expense">Pengeluaran</option>
+                <option value="income">Pemasukan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nominal (Rp)</label>
+              <input id="tx-amount" type="number" min="100" required placeholder="Contoh: 25000" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Keterangan</label>
+              <input id="tx-title" type="text" required placeholder="Contoh: Makan malam" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kategori</label>
+              <select id="tx-cat" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-700">
+                <option value="Makan">Makan</option>
+                <option value="Kos">Kos</option>
+                <option value="Kebutuhan">Kebutuhan</option>
+                <option value="Pendidikan">Pendidikan</option>
+                <option value="Kiriman">Kiriman</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold py-3 rounded-xl text-sm">
+              Simpan Transaksi
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitTransaction(e) {
+      e.preventDefault();
+      const type = document.getElementById('tx-type').value;
+      const amount = parseInt(document.getElementById('tx-amount').value, 10);
+      const title = document.getElementById('tx-title').value.trim();
+      const category = document.getElementById('tx-cat').value;
+      if (!amount || !title) return;
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        type,
+        title,
+        category,
+        amount,
+        date: 'Hari ini'
+      });
+      saveState();
+      closeModal();
+      render();
+      showToast('Transaksi berhasil ditambahkan');
+    }
+
+    function deleteTransaction(id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveState();
+      render();
+      showToast('Transaksi dihapus');
+    }
+
+    function renderInfo() {
+      const categories = ['Semua', 'Tempat Makan', 'Laundry', 'Apotek', 'Transportasi', 'Tempat Belajar', 'Info Kos'];
+      const filtered = state.infoFilter === 'Semua'
+        ? state.infoDirectory
+        : state.infoDirectory.filter(item => item.category === state.infoFilter);
+
+      return `
+        <div class="p-5 space-y-5 pb-8 animate-screen">
+          <div>
+            <h1 class="text-xl font-bold text-slate-900">Info & Kontak</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Direktori kebutuhan sekitar ${state.user.kos}</p>
+          </div>
+
+          <!-- Horizontal Scrollable Filter Chips -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${categories.map(c => `
+              <button onclick="state.infoFilter='${c}'; render();" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 ${state.infoFilter === c ? 'bg-teal-700 text-white' : 'bg-white border border-slate-200 text-slate-600'}">
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Directory Cards -->
+          <div class="space-y-3">
+            ${filtered.map(item => `
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-xs font-bold text-slate-900 truncate">${item.name}</h3>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${item.category}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-1">${item.dist} · ${item.hours}</p>
+                  <p class="text-[11px] text-slate-600 mt-1">${item.note}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Dedicated Emergency Contacts -->
+          <div class="pt-2 space-y-3">
+            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Kontak Penting & Darurat</h2>
+            <div class="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
+              ${state.emergencyContacts.map(c => `
+                <div class="p-3.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                      <i data-lucide="${c.icon}" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-slate-900 truncate">${c.name}</p>
+                      <p class="text-[11px] text-slate-500">${c.role} · ${c.phone}</p>
+                    </div>
+                  </div>
+                  <button onclick="showToast('Menghubungi ${c.name}...')" class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center hover:bg-teal-100 transition shrink-0">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPengingat() {
+      const activeCount = state.reminders.filter(r => !r.done).length;
+      return `
+        <div class="p-5 space-y-5 pb-8 animate-screen">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <button onclick="navigateTo('beranda')" class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+              <div>
+                <h1 class="text-lg font-bold text-slate-900">Pengingat</h1>
+                <p class="text-[11px] text-slate-500">${activeCount} pengingat aktif</p>
+              </div>
+            </div>
+            <button onclick="openAddReminderModal()" class="btn-primary-depth active:scale-[0.95] transition text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Tambah</span>
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            ${state.reminders.map(r => `
+              <div class="bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center gap-3 transition ${r.done ? 'opacity-60' : ''}">
+                <button onclick="toggleReminder('${r.id}')" class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${r.done ? 'bg-teal-700 border-teal-700 text-white' : 'border-slate-300 bg-white hover:border-teal-600'}">
+                  ${r.done ? `<i data-lucide="check" class="w-3.5 h-3.5"></i>` : ''}
+                </button>
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-bold ${r.done ? 'line-through text-slate-400' : 'text-slate-900'} truncate">${r.title}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${r.time}</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 shrink-0">${r.category}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleReminder(id) {
+      const target = state.reminders.find(r => r.id === id);
+      if (target) {
+        target.done = !target.done;
+        saveState();
+        render();
+        showToast(target.done ? 'Pengingat ditandai selesai' : 'Pengingat diaktifkan kembali');
+      }
+    }
+
+    function openAddReminderModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">Tambah Pengingat</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <form onsubmit="submitReminder(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Judul Pengingat</label>
+              <input id="rem-title" type="text" required placeholder="Contoh: Kumpul tugas kelompok" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Waktu / Hari</label>
+              <input id="rem-time" type="text" required placeholder="Contoh: Kamis · 15:00" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kategori</label>
+              <select id="rem-cat" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-700">
+                <option value="Harian">Harian</option>
+                <option value="Kuliah">Kuliah</option>
+                <option value="Keuangan">Keuangan</option>
+                <option value="Kesehatan">Kesehatan</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold py-3 rounded-xl text-sm">
+              Simpan Pengingat
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitReminder(e) {
+      e.preventDefault();
+      const title = document.getElementById('rem-title').value.trim();
+      const time = document.getElementById('rem-time').value.trim();
+      const category = document.getElementById('rem-cat').value;
+      if (!title || !time) return;
+
+      state.reminders.unshift({
+        id: 'r_' + Date.now(),
+        title,
+        time,
+        category,
+        done: false
+      });
+      saveState();
+      closeModal();
+      render();
+      showToast('Pengingat disimpan');
+    }
+
+    function renderTips() {
+      const categories = ['Semua', 'Hidup Mandiri', 'Mengatasi Homesick', 'Menghemat Uang', 'Mengatur Waktu', 'Menjaga Kesehatan', 'Perencanaan Keuangan'];
+      const filtered = state.tipsFilter === 'Semua'
+        ? state.tips
+        : state.tips.filter(t => t.category === state.tipsFilter);
+
+      return `
+        <div class="p-5 space-y-5 pb-8 animate-screen">
+          <div class="flex items-center gap-3">
+            <button onclick="navigateTo('beranda')" class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <div>
+              <h1 class="text-lg font-bold text-slate-900">Tips Pengguna</h1>
+              <p class="text-[11px] text-slate-500">Panduan praktis hidup mandiri di kos</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${categories.map(c => `
+              <button onclick="state.tipsFilter='${c}'; render();" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 ${state.tipsFilter === c ? 'bg-teal-700 text-white' : 'bg-white border border-slate-200 text-slate-600'}">
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-3">
+            ${filtered.map(t => `
+              <button onclick="openTipModal('${t.id}')" class="w-full text-left bg-white border border-slate-200 rounded-2xl p-4 hover:border-teal-200 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700">${t.category}</span>
+                  <span class="text-[10px] text-slate-400">${t.readTime}</span>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900 mt-2 leading-snug">${t.title}</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">${t.summary}</p>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openTipModal(id) {
+      const tip = state.tips.find(t => t.id === id);
+      if (!tip) return;
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700">${tip.category}</span>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 shrink-0">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 leading-snug">${tip.title}</h3>
+            <p class="text-xs text-slate-500 mt-1">${tip.readTime} · Panduan Rantara</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 space-y-2.5">
+            ${tip.points.map(p => `
+              <div class="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0 mt-0.5"></i>
+                <span>${p}</span>
+              </div>
+            `).join('')}
+          </div>
+          <button onclick="closeModal()" class="w-full bg-slate-900 text-white font-semibold py-3 rounded-xl text-sm">
+            Tutup
+          </button>
+        </div>
+      `);
+    }
+
+    function renderKomunitas() {
+      const isForum = state.komunitasTab === 'forum';
+      return `
+        <div class="p-5 space-y-4 pb-8 animate-screen">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-xl font-bold text-slate-900">Komunitas</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Ruang kolaborasi anak rantau</p>
+            </div>
+            ${isForum ? `
+              <button onclick="openNewPostModal()" class="btn-primary-depth active:scale-[0.95] transition text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Buat Cerita</span>
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Segmented Control -->
+          <div class="grid grid-cols-2 bg-slate-200/70 p-1 rounded-2xl">
+            <button onclick="state.komunitasTab='forum'; render();" class="py-2 text-xs font-semibold rounded-xl transition ${isForum ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">
+              Forum & Cerita
+            </button>
+            <button onclick="state.komunitasTab='barang'; render();" class="py-2 text-xs font-semibold rounded-xl transition ${!isForum ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">
+              Berbagi Barang
+            </button>
+          </div>
+
+          ${isForum ? `
+            <div class="space-y-3">
+              ${state.forumPosts.map(p => `
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-teal-50 border border-teal-100 text-teal-700 flex items-center justify-center text-xs font-bold">
+                        ${p.initials}
+                      </div>
+                      <div>
+                        <p class="text-xs font-bold text-slate-900">${p.name}</p>
+                        <p class="text-[10px] text-slate-400">${p.time}</p>
+                      </div>
+                    </div>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${p.tag}</span>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed">${p.content}</p>
+                  <div class="pt-2 border-t border-slate-100 flex items-center gap-4">
+                    <button onclick="toggleLike('${p.id}')" class="flex items-center gap-1.5 text-xs font-semibold transition ${p.liked ? 'text-rose-600' : 'text-slate-500 hover:text-slate-700'}">
+                      <i data-lucide="heart" class="w-4 h-4 ${p.liked ? 'fill-rose-600' : ''}"></i>
+                      <span>${p.likes}</span>
+                    </button>
+                    <button onclick="showToast('Fitur komentar segera hadir')" class="flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-700">
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                      <span>Balas</span>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${state.sharedItems.map(item => `
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-xs font-bold text-slate-900">${item.name}</h3>
+                      <p class="text-[11px] text-slate-500 mt-0.5">Oleh ${item.owner}</p>
+                    </div>
+                    <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 ${item.status === 'Tersedia' ? 'bg-teal-50 text-teal-700' : 'bg-slate-100 text-slate-500'}">
+                      ${item.status}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-600">${item.note}</p>
+                  <button onclick="showToast('Pesan dikirim ke ${item.owner}')" class="w-full py-2 rounded-xl text-xs font-semibold border transition ${item.status === 'Tersedia' ? 'border-teal-700 text-teal-700 hover:bg-teal-50' : 'border-slate-200 text-slate-400'}">
+                    Hubungi Pemilik
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function toggleLike(id) {
+      const post = state.forumPosts.find(p => p.id === id);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      saveState();
+      render();
+    }
+
+    function openNewPostModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">Buat Cerita Baru</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <form onsubmit="submitForumPost(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Topik</label>
+              <select id="post-tag" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-700">
+                <option value="Cerita Rantau">Cerita Rantau</option>
+                <option value="Info Kos">Info Kos</option>
+                <option value="Tips Hemat">Tips Hemat</option>
+                <option value="Homesick">Homesick</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ceritamu</label>
+              <textarea id="post-content" rows="4" required placeholder="Bagikan pengalaman atau pertanyaanmu..." class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-700 resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold py-3 rounded-xl text-sm">
+              Posting Cerita
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitForumPost(e) {
+      e.preventDefault();
+      const tag = document.getElementById('post-tag').value;
+      const content = document.getElementById('post-content').value.trim();
+      if (!content) return;
+
+      state.forumPosts.unshift({
+        id: 'p_' + Date.now(),
+        name: state.user.name,
+        initials: 'NP',
+        time: 'Baru saja',
+        tag,
+        content,
+        likes: 0,
+        liked: false
+      });
+      saveState();
+      closeModal();
+      render();
+      showToast('Cerita berhasil diposting');
+    }
+
+    function renderProfil() {
+      return `
+        <div class="p-5 space-y-5 pb-8 animate-screen">
+          <h1 class="text-xl font-bold text-slate-900">Profil</h1>
+
+          <!-- Profile Card -->
+          <div class="card-elevated rounded-3xl p-5 flex items-center gap-4 stagger-item stagger-1">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#3DA0D4] to-[#267AA8] text-white flex items-center justify-center text-xl font-bold shrink-0 shadow-[0_10px_22px_-6px_rgba(38,122,168,0.42)]">
+              NP
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-base font-bold text-slate-900 truncate">${state.user.name}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">${state.user.subtitle}</p>
+              <p class="text-[11px] text-teal-700 font-medium mt-1">${state.user.email}</p>
+            </div>
+          </div>
+
+          <!-- Settings List -->
+          <div class="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
+            <button onclick="openEmergencyModal()" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                  <i data-lucide="phone-call" class="w-4 h-4"></i>
+                </div>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-slate-900">Kontak Darurat Tersimpan</p>
+                  <p class="text-[11px] text-slate-500">Keluarga, pemilik kos, & IGD</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <div class="p-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                  <i data-lucide="bell" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-slate-900">Preferensi Notifikasi</p>
+                  <p class="text-[11px] text-slate-500">Pengingat tagihan & jadwal</p>
+                </div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" class="sr-only toggle-checkbox" ${state.notificationsEnabled ? 'checked' : ''} onchange="toggleNotifPref(this.checked)" />
+                <div class="toggle-label w-10 h-5 bg-slate-200 rounded-full transition-colors flex items-center px-0.5">
+                  <div class="toggle-dot w-4 h-4 bg-white rounded-full shadow-sm transition-transform"></div>
+                </div>
+              </label>
+            </div>
+
+            <button onclick="navigateTo('pengingat')" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                  <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                </div>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-slate-900">Pengingat Harian</p>
+                  <p class="text-[11px] text-slate-500">Kelola rutinitas & jadwal</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <button onclick="openAboutModal()" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                  <i data-lucide="info" class="w-4 h-4"></i>
+                </div>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-slate-900">Tentang Rantara</p>
+                  <p class="text-[11px] text-slate-500">Versi 1.0 · Aplikasi Mahasiswa Rantau</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+          </div>
+
+          <button onclick="navigateTo('login'); showToast('Kamu telah keluar dari akun');" class="w-full py-3.5 rounded-2xl border border-rose-200 text-rose-600 font-semibold text-sm hover:bg-rose-50 transition">
+            Keluar
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleNotifPref(val) {
+      state.notificationsEnabled = val;
+      saveState();
+      showToast(val ? 'Notifikasi diaktifkan' : 'Notifikasi dimatikan');
+    }
+
+    function openEmergencyModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">Kontak Darurat Tersimpan</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${state.emergencyContacts.map(c => `
+              <div class="py-3 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-slate-900">${c.name}</p>
+                  <p class="text-[11px] text-slate-500">${c.role} · ${c.phone}</p>
+                </div>
+                <button onclick="showToast('Menghubungi ${c.name}...')" class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-700 text-xs font-semibold">
+                  Panggil
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function openAboutModal() {
+      openModal(`
+        <div class="space-y-4 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto">
+            <i data-lucide="compass" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">RANTARA</h3>
+            <p class="text-xs text-slate-500 mt-1">Aplikasi Pendukung Kehidupan Mahasiswa Rantau</p>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Rantara mengintegrasikan pengelolaan keuangan, pengingat aktivitas, informasi sekitar kos, tips hidup mandiri, dan ruang kolaborasi dalam satu aplikasi sederhana.
+          </p>
+          <button onclick="closeModal()" class="w-full bg-teal-700 text-white font-semibold py-3 rounded-xl text-sm">
+            Mengerti
+          </button>
+        </div>
+      `);
+    }
+
+    // Main Render Dispatcher
+    function render() {
+      const container = document.getElementById('screen-container');
+      switch (state.screen) {
+        case 'splash': container.innerHTML = renderSplash(); break;
+        case 'onboarding': container.innerHTML = renderOnboarding(); break;
+        case 'login': container.innerHTML = renderLogin(); break;
+        case 'beranda': container.innerHTML = renderBeranda(); break;
+        case 'keuangan': container.innerHTML = renderKeuangan(); break;
+        case 'info': container.innerHTML = renderInfo(); break;
+        case 'pengingat': container.innerHTML = renderPengingat(); break;
+        case 'tips': container.innerHTML = renderTips(); break;
+        case 'komunitas': container.innerHTML = renderKomunitas(); break;
+        case 'profil': container.innerHTML = renderProfil(); break;
+        default: container.innerHTML = renderSplash();
+      }
+      updateBottomNav();
+      lucide.createIcons();
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+      // Keep simulated status bar clock fresh
+      const updateClock = () => {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const el = document.getElementById('status-clock');
+        if (el) el.textContent = `${hh}:${mm}`;
+      };
+      updateClock();
+      setInterval(updateClock, 30000);
+    });
+  </script>
+</body>
+</html>
